@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pamzy Couture - Premium Fashion Gallery</title>
+  <meta name="description" content="Explore our exclusive collection of bespoke suits, casual wear, and accessories. Custom tailoring with premium fabrics for discerning clients.">
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    :root {
+      --primary: #0d1b2a;
+      --secondary: #9353ff;
+      --accent: #ffb703;
+      --text: #2b2d42;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+    }
+    
+    [data-theme="dark"] {
+      --primary: #1a1b26;
+      --secondary: #bb86fc;
+      --accent: #03dac6;
+      --text: #e0e0e0;
+      --bg: #121212;
+      --card-bg: #1e1e1e;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary), #2a3a5a);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 30%, rgba(255,255,255,0.1), transparent);
+    }
+    
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(90deg, #fff, #ddd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      aspect-ratio: 1/1.5;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .media-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 1.5rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover .media-label {
+      transform: translateY(0);
+    }
+    
+    .filter-controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      padding: 1rem;
+      flex-wrap: wrap;
+      background: var(--card-bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .filter-btn {
+      background: var(--card-bg);
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .filter-btn.active {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    .image-error {
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #999;
+      font-size: 0.9rem;
+    }
+    
+    /* Modal styles for zoomed images */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      overflow: auto;
+    }
+    
+    .modal-content {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 800px;
+      max-height: 80vh;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: zoomIn 0.3s ease;
+      border-radius: 8px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    }
+    
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+      z-index: 2001;
+    }
+    
+    .close:hover {
+      color: var(--accent);
+    }
+    
+    @keyframes zoomIn {
+      from { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+      to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    
+    @media (max-width: 768px) {
+      .gallery-container {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .gallery-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .footer {
+      background: var(--primary);
+      color: #ccc;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 0.9em;
+    }
+    
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    section h2 {
+      text-align: center;
+      font-size: 2em;
+      color: var(--primary);
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    section h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      margin: 15px auto 0;
+    }
+    
+    @media (max-width: 700px) {
+      section {
+        padding: 40px 20px;
+      }
+      
+      section h2 {
+        font-size: 1.6em;
+      }
+    }
+    
+    .clients{
+      margin-top: 2px;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: green;
+      padding: 15px;
+      border-radius: 5px;
+      text-align: center;
+      color: #fff;
+      margin-top: 20px;
+      margin-bottom: 2px;
+      
+    }
+    
+    .bank-details {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px auto 0;
+      max-width: 600px;
+      border-left: 4px solid var(--secondary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .price-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--secondary);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 2;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .cta-button:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    a{
+      text-decoration: none;
+    }
+    
+    /* New contact button styles */
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      background: #FF8C00; /* Orange color */
+      color: white;
+      padding: 10px 15px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .contact-btn:hover {
+      background: #FF7000; /* Darker orange on hover */
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .contact-btn i {
+      margin-right: 8px;
+      font-size: 1.1em;
+    }
+    
+    .email-btn {
+      background: #FF8C00;
+    }
+    
+    .phone-btn {
+      background: #FF8C00;
+    }
+    
+    .whatsapp-btn {
+      background: #FF8C00;
+    }
+    
+    @media (max-width: 600px) {
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .contact-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="zoomedImage">
+  </div>
+
+  <button class="theme-toggle" aria-label="Toggle dark mode">
+    <svg width="20" height="20" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 18c-3.3 0-6-2.7-6-6s2.7-6 6-6s6 2.7 6 6s-2.7 6-6 6m0-14c-4.4 0-8 3.6-8 8s3.6 8 8 8s8-3.6 8-8s-3.6-8-8-8Z"/>
+    </svg>
+  </button>
+  
+  <header>
+    <h1>Pamzy Couture Fashion Gallery</h1>
+    <p>Bespoke Tailoring & Ready-to-Wear Collections</p>
+  </header>
+  
+  <div class="filter-controls">
+    <button class="filter-btn active" data-filter="all">All Collections</button>
+    <button class="filter-btn" data-filter="suits">Signature Suits</button>
+    <button class="filter-btn" data-filter="casual">Premium Casual</button>
+    <button class="filter-btn" data-filter="accessories">Luxury Accessories</button>
+  </div>
+  
+  <main class="gallery-container">
+    <!-- Collection Items -->
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦85,000</div>
+      <img src="2148956917.jpg" alt="Premium cream wool suit with notch lapel" loading="lazy">
+      <div class="media-label">
+        <h3>Executive Cream Suit</h3>
+        <p>100% Italian wool • Half-canvas construction • Available in 12 colors</p>
+        <a href="#contact" class="cta-button">Book Fitting</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦120,000</div>
+      <img src="2900.jpg" alt="White premium wedding suit with satin details" loading="lazy">
+      <div class="media-label">
+        <h3>Bridal Collection Tuxedo</h3>
+        <p>Custom wedding suits • Mother-of-pearl buttons • Free alterations</p>
+        <a href="#contact" class="cta-button">Schedule Consultation</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="casual">
+      <div class="price-tag">₦45,000</div>
+      <img src="handsome-adult-man-holding-shopping-bags_23-2148316141.jpg" alt="Smart casual outfit with linen shirt and chinos" loading="lazy">
+      <div class="media-label">
+        <h3>Linen Casual Ensemble</h3>
+        <p>Breathable fabrics • Wrinkle-resistant • Perfect for business casual</p>
+        <a href="#contact" class="cta-button">Order Now</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="accessories">
+      <div class="price-tag">₦25,000</div>
+      <img src="2148634085.jpg" alt="Genuine leather belt and wallet set" loading="lazy">
+      <div class="media-label">
+        <h3>Artisan Leather Set</h3>
+        <p>Full-grain leather • Hand-stitched details • Lifetime warranty</p>
+        <a href="#contact" class="cta-button">Add to Cart</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦95,000</div>
+      <img src="handsome-business-man-suit_1303-11230-1.jpg" alt="Navy blue business suit with peak lapel" loading="lazy">
+      <div class="media-label">
+        <h3>Boardroom Navy Suit</h3>
+        <p>Super 120s wool • Functional buttonholes • Free monogramming</p>
+        <a href="#contact" class="cta-button">Customize Yours</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="casual">
+      <div class="price-tag long-sleeved">₦98,000</div>
+      <img src="206576924_398169798163347_8860564970867816235_n-2.jpg" alt="Contemporary streetwear jacket with contrast stitching" loading="lazy">
+      <div class="media-label">
+        <h3>Urban modern senator</h3>
+        <p>cool color• accompanied with the long-sleeved</p>
+        <a href="#contact" class="cta-button">Shop Now</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦110,000</div>
+      <img src="48fbc2aed52bc8c5685f449713ede7a9 (1).jpg" alt="Traditional senator outfit with modern cut" loading="lazy">
+      <div class="media-label">
+        <h3>Modern Senator Attire</h3>
+        <p>Hand-embroidered details • Premium brocade fabric • Custom sizing</p>
+        <a href="#contact" class="cta-button">Book Appointment</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦105,000</div>
+      <img src="3e0798303d4137c1a82cfd4b42db12f0.jpg" alt="Luxury senator outfit with gold embroidery" loading="lazy">
+      <div class="media-label">
+        <h3>Gold Thread Senator</h3>
+        <p>24k gold thread work • Silk lining • Express 2-week delivery</p>
+        <a href="#contact" class="cta-button">Inquire Now</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦115,000</div>
+      <img src="Classic-African-men-senator-dress.jpg" alt="Elegant white senator outfit with silver details" loading="lazy">
+      <div class="media-label">
+        <h3>Silver Accent Senator</h3>
+        <p>Crisp cotton-silk blend • Silver metallic embroidery • Free shipping</p>
+        <a href="#contact" class="cta-button">Get Measured</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="casual">
+      <div class="price-tag">₦42,000</div>
+      <img src="33c61bcfc83c2a074bd6f57bbd796609.jpg" alt="Trendy casual outfit with denim shirt" loading="lazy">
+      <div class="media-label">
+        <h3>Designer Denim Look</h3>
+        <p>Premium Japanese denim • Pre-shrunk fabric • 30-day returns</p>
+        <a href="#contact" class="cta-button">View Sizes</a>
+      </div>
+    </div>
+    
+    <div class="gallery-item" data-category="suits">
+      <div class="price-tag">₦88,000</div>
+      <img src="1723759224331.jpg" alt="Light blue senator outfit with subtle pattern" loading="lazy">
+      <div class="media-label">
+        <h3>Sky Blue Senator</h3>
+        <p>Breathable cotton blend • Hidden pockets • Complimentary tie</p>
+        <a href="#contact" class="cta-button">Start Order</a>
+      </div>
+    </div>
+  </main>
+  
+  <div>
+    <section class="contact1" id="contact" style="background:#e0e0e0;">
+      <h2>Visit Our Atelier</h2>
+      <p style="text-align: center; font-size: 1.1em;">
+        <strong>📍 Address:</strong> No, 11 ethelbert iwuamadi street awada, Onitsha.
+        <br>
+          <strong>⏰ Hours:</strong> Monday-Sunday, 24/7 active
+        <br>
+        
+        <!-- Contact Buttons -->
+        <div class="contact-buttons">
+          <a href="tel:+2348101810281" class="contact-btn phone-btn" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-phone-alt"></i> Call Us
+          </a>
+          <a href="mailto:Samuelchukwuemeka070@gmail.com" class="contact-btn email-btn" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-envelope"></i> Email Us
+          </a>
+          <a href="https://wa.me/+2348101810281" target="_blank" class="contact-btn whatsapp-btn" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+        
+        <h2 class="clients">For Domestic & Exotic Clients</h2>
+        <br>
+        <div class="bank-details">
+          <h3>Secure Payment Options</h3>
+          <p><strong>Bank Transfer:</strong></p>
+          <p><strong>Account Number:</strong> 2143452234</p>
+          <p><strong>Account Name:</strong> Chukwuemeka Samuel Ifeanyi</p>
+          <strong>Bank:</strong> UBA
+          <strong>We Also Accept:</strong> PayPal, Credit Cards, and Cryptocurrency payments</p> <strong>Once there's a guarantee that it's been made</strong>
+          <br>
+          <a href="#contact" class="cta-button" style="display: inline-block; margin-top: 15px;">Payment Instructions</a>
+        </div>
+      </p>
+    </section>
+  </div>
+  
+  <div class="footer">
+    <p>&copy; 2025 Pamzy Couture. All Rights Reserved</p>
+    <p style="margin-top: 10px; font-size: 0.8em;">Handcrafted Excellence Since 2015</p>
+  </div>
+  
+  <script>
+    // Modern features
+    const themeToggle = document.querySelector('.theme-toggle');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    
+    // Dark/light mode toggle
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 
+        document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'
+      );
+    });
+    
+    // Filter functionality
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          item.style.display = filter === 'all' || item.dataset.category === filter ? 
+            'block' : 'none';
+        });
+      });
+    });
+    
+    // Image error handling
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        console.error('Image failed to load:', this.src);
+        const parent = this.parentElement;
+        parent.innerHTML = `
+          <div class="image-error">
+            <p>Image not found: ${this.alt}</p>
+          </div>
+          ${parent.querySelector('.media-label') ? parent.querySelector('.media-label').outerHTML : ''}
+        `;
+      });
+    });
+    
+    // Image zoom functionality
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("zoomedImage");
+    const closeBtn = document.getElementsByClassName("close")[0];
+    
+    // Get all gallery images
+    const galleryImages = document.querySelectorAll('.gallery-item img');
+    
+    galleryImages.forEach(img => {
+      img.addEventListener('click', function() {
+        modal.style.display = "block";
+        modalImg.src = this.src;
+        modalImg.alt = this.alt;
+        document.body.style.overflow = "hidden";
+      });
+    });
+    
+    closeBtn.addEventListener('click', function() {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+    });
+    
+    window.addEventListener('click', function(event) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    });
+    
+    // Close modal with ESC key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === "Escape" && modal.style.display === "block") {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    });
+    
+    // Smooth scrolling for CTA buttons
+    ctaButtons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        if (this.getAttribute('href').startsWith('#')) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Intersection Observer for lazy loading
+        // Intersection Observer for lazy loading
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target.querySelector('img[loading="lazy"]');
+          if (img && !img.src) {
+            // This would be used if you had data-src attributes
+            img.src = img.dataset.src || img.src;
+            observer.unobserve(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      observer.observe(item);
+    });
+  
+    </script>
+    </body>
+    </html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional fashion design and tailoring services by Onwuesi Samuel Chukwuemeka. Custom menswear and premium tailoring.">
+  <title>FASHION DESIGNS | TAILORING CUSTOM MENSWEAR</title>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    :root {
+      --primary: #1a1a2e;    /* Deep indigo for sophistication */
+      --secondary: #e6b422;  /* Warm gold accent */
+      --accent: #8b5a2b;     /* Rich cognac brown */
+      --light: #f9f6f2;      /* Soft ivory background */
+      --text: #333333;       /* Dark gray for text */
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #16213e 100%);
+      color: white;
+      padding: 80px 20px 50px;
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      animation: headerLine 2s ease-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    header p {
+      font-size: 1.3em;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.5px;
+    }
+    
+    header p::after {
+      content: "✂️";
+      display: inline-block;
+      transform: rotate(0deg);
+      margin-left: 10px;
+      filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.3));
+    }
+
+    nav {
+      background: var(--primary);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 15px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 5px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services h2 {
+      grid-column: 1/-1;
+      text-align: center;
+      font-size: 2em;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+      animation: slideUp 0.8s ease;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(230, 180, 34, 0.15);
+    }
+
+    .service-img {
+      width: 100%;
+      max-height: 300%;
+      object-position: center top;
+      border-radius: 8px;
+      margin: 0 auto 15px;
+      display: block;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .service-img:hover {
+      transform: scale(1.05);
+    }
+
+    .service-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .service-card p {
+      color: var(--text);
+      font-size: 0.95em;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2em;
+      color: var(--primary);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    section h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      margin: 15px auto 0;
+    }
+
+    .testimonial {
+     background: #ffffff;
+     text-align: center;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      max-width: 700px;
+      margin: 20px auto;
+      font-size: 1.1em;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .testimonial p::before,
+    .testimonial p::after {
+      content: '"';
+      font-size: 1.5em;
+      color: var(--secondary);
+      opacity: 0.7;
+    }
+
+    .testimonial p + p {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+      margin-top: -15px;
+    }
+
+    .gallery {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .gallery-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .gallery-images img {
+      width: 100%;
+      max-width: 300px;
+      height: 220px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-images img:hover {
+      transform: scale(1.1);
+    }
+
+    .footer {
+      background: var(--primary);
+      color: #ccc;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 0.9em;
+    }
+
+    .img-container-hdr {
+      margin: 30px auto;
+      max-width: 100%;
+    }
+
+    .hdr-img {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      border: 3px solid var(--secondary);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .hdr-img:hover {
+      transform: scale(1.02);
+    }
+
+    .back-btn {
+      position: fixed;
+      bottom: 70px;
+      right: -120px;
+      width: 45px;
+      height: 45px;
+      background: var(--secondary);
+      color: var(--primary);
+      border-radius: 50%;
+      font-size: 1.4rem;
+      border: none;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 1002;
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .back-btn:hover {
+      background: var(--primary);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+    
+    .back-btn.active { 
+      right: 30px;
+    }
+
+    /* Modal for zoomed images */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      overflow: auto;
+    }
+    
+    .modal-content {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 800px;
+      max-height: 80vh;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .close {
+      position: absolute;
+      top: 0px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 50px;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    
+    .close:hover {
+      color: var(--secondary);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes headerLine {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    
+    /* Responsive */
+    @media (max-width: 700px) {
+      header {
+        padding: 50px 20px 30px;
+      }
+      
+      header h1 {
+        font-size: 1.5em;
+      }
+      
+      header p {
+        font-size: 1em;
+      }
+      
+      .services {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+      }
+      
+      .service-card {
+        padding: 20px;
+      }
+      
+      .back-btn {
+        bottom: 60px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+      
+      section {
+        padding: 40px 20px;
+      }
+      
+      section h2 {
+        font-size: 1.6em;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+    }
+    .hdr-img{
+      border:none;
+    }
+    .gallery-link{
+      font-weight: bold;
+      font-size: 25px;
+      margin-right: 0px;
+      margin-top: 0px;
+      padding: 10px;
+    }
+    .gallery-link-btn{
+      margin-bottom: 30px;
+      margin-left: 60px;
+      background-color: rgb(50, 100, 60);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .gallery-link-btn:hover{
+      background: #a71d2a;
+    }
+    .clients{
+      margin-top: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: green;
+      color: #fff;
+      margin-bottom: 2px;
+      padding: 15px;
+      text-align: center;
+      border-radius: 5px;
+    }
+    .contact1{
+      font-family: Arial;
+    }
+    .bank-details {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px auto 0;
+      max-width: 600px;
+      border-left: 4px solid var(--secondary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .cta-button {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background-color: orange;
+    }
+    
+    .cta-button:hover {
+      background: purple;
+      transform: translateY(-2px);
+    }
+    a{
+      text-decoration: none;
+    }
+    /* New contact button styles */
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      background: #FF8C00; /* Orange color */
+      color: white;
+      padding: 10px 15px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .contact-btn:hover {
+      background: #FF7000; /* Darker orange on hover */
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .contact-btn i {
+      margin-right: 8px;
+      font-size: 1.1em;
+    }
+    
+    .email-btn {
+      background: #FF8C00;
+    }
+    
+    .phone-btn {
+      background: #FF8C00;
+    }
+    
+    .whatsapp-btn {
+      background: #FF8C00;
+    }
+    
+    @media (max-width: 600px) {
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .contact-btn {
+        width: 90%;
+        justify-content: center;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <button class="back-btn" aria-label="Back to top">↑</button>
+
+  <!-- The Modal for zoomed images -->
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="zoomedImage">
+  </div>
+
+  <header>
+    <h1>PAMZY COUTURE FASHION DESIGNS</h1>
+    <p>Where exceptional craftsmanship meets timeless elegance</p>
+  </header>
+
+  <nav>
+    <a href="#services">Services</a>
+    <a href="Gallery.html" target="_blank">Gallery</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    
+    <div class="service-card">
+      <img class="service-img" src="2148956917.jpg" alt="Bespoke tailoring">
+      <h3>Executive Cream Suit</h3>
+        <p>100% Italian wool • Half-canvas construction • Available in 12 colors</p>
+    </div>
+    
+    <div class="service-card">
+      <img class="service-img" src="2900.jpg" alt="Wedding suits">
+         <h3>Bridal Collection Tuxedo</h3>
+        <p>Custom wedding suits • Mother-of-pearl buttons • Free alterations</p>
+    </div>
+    
+    <div class="service-card">
+      <img class="service-img" src="smiley-man-posing-grey-wall_23-2148448892-1.jpg" alt="Business wear">
+      <h3>Executive Wardrobes</h3>
+      <p>Sharp business attire that projects confidence and professionalism in every stitch.</p>
+    </div>
+    
+    <div class="service-card">
+      <img class="service-img" src="2148634085.jpg" alt="Outings wear">
+        <h3>Artisan Leather Set</h3>
+        <p>Full-grain leather • Hand-stitched details • Lifetime warranty</p>
+    </div>
+    
+    <div class="service-card">
+      <img class="service-img" src="handsome-adult-man-holding-shopping-bags_23-2148316141.jpg" alt="Casual luxury">
+     <h3>Linen Casual Ensemble</h3>
+        <p>Breathable fabrics • Wrinkle-resistant • Perfect for business casual</p>
+    </div>
+    
+    <div class="service-card">
+      <img class="service-img" src="handsome-business-man-suit_1303-11230-1.jpg" alt="handsome-suit">
+        <h3>Boardroom Navy Suit</h3>
+        <p>Super 120s wool • Functional buttonholes • Free monogramming</p>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="48fbc2aed52bc8c5685f449713ede7a9 (1).jpg" alt="Cool blue senator">
+    <h3>Modern Senator Attire</h3>
+        <p>Hand-embroidered details • Premium brocade fabric • Custom sizing</p>
+    </div>
+    
+    <div class="service-card">
+      <img class="service-img" src="Classic-African-men-senator-dress.jpg" alt="Well fitted senator dress">
+     <h3>Silver Accent Senator</h3>
+        <p>Crisp cotton-silk blend • Silver metallic embroidery • Free shipping</p>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="1723759224331.jpg" alt="plain blue senator">
+        <h3>Sky Blue Senator</h3>
+        <p>Breathable cotton blend • Hidden pockets • Complimentary tie</p>
+    </div>
+  </section>
+  
+  <section id="testimonials" class="testimonial">
+    <h2>Client Testimonials</h2>
+    <p>The attention to detail in my bespoke suit was remarkable. I've never received so many compliments!</p>
+    <p>— Michael T., Lagos</p>
+    
+    <p>For my wedding, Samuel created the perfect look that reflected my personality while honoring tradition.</p>
+    <p>— David K., Onitsha</p>
+    
+    <p>As a CEO, my image matters. These custom pieces give me confidence in every meeting.</p>
+    <p>— Azubuike L., Onitsha</p>
+  </section>
+
+  <section id="about">
+    <h2>Our Tailoring Philosophy</h2>
+    <p style="text-align: center;">Founded by master tailor <strong>Samuel Chukwuemeka Ifeanyi </strong> broadly known as <strong>Pamzy Couture</strong>, Pamzy Couture's Fashion Designs brings over 15 years of sartorial excellence to discerning clients. We combine traditional tailoring techniques with contemporary design to create garments that fit perfectly and express your unique style.</p>
+    
+    <p style="text-align: center;">Every piece is crafted with meticulous attention to detail using only premium fabrics from the world's finest mills.</p>
+  </section>
+  
+  <a href="Gallery.html" target="_blank">
+  <button class="gallery-link-btn"><span class="gallery-link">Visit Our Gallery&#8594; </span></button>  
+ </a>
+  <section class="contact1" id="contact" style="background:#e0e0e0;">
+    <h2>Visit Our Atelier</h2>
+    <p style="text-align: center; font-size: 1.1em;">
+      <strong>📍 Address:</strong> No, 11 ethelbert iwuamadi street awada, Onitsha.
+      <br>
+      <strong>⏰ Hours:</strong> Monday-Sunday, 24/7 active
+      <br>
+       <div class="contact-buttons">
+          <a href="tel:+2348101810281" class="contact-btn phone-btn" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-phone-alt"></i> Call Us
+          </a>
+          <a href="mailto:Samuelchukwuemeka070@gmail.com" class="contact-btn email-btn" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-envelope"></i> Email Us
+          </a>
+          <a href="https://wa.me/+2348101810281" target="_blank" class="contact-btn whatsapp-btn" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+   
+      <br>
+      <h2 class="clients">For Domestic & Exotic Clients</h2>
+      <br>
+    </p>
+          
+      <div class="bank-details">
+        <h3>Secure Payment Options</h3>
+        <strong>Bank Transfer:</strong>
+        <br>
+        <strong>Account Number:</strong> 2143452234
+        <br>
+        <strong>Account Name:</strong> Chukwuemeka Samuel Ifeanyi
+        <br>
+        <strong>Bank:</strong> UBA
+        <strong>We Also Accept:</strong> PayPal, Credit Cards, and Cryptocurrency payments
+        <br>
+        <strong>Once there's a guarantee that it's  been made</strong>
+        <br>
+        <a href="#contact" class="cta-button" style="display: inline-block; margin-top: 15px;">Payment Instructions </a>
+      </div>
+  </section>
+
+  <div class="footer">
+    <p>&copy; 2025 Pamzy Couture's Fashion Designs. All Rights Reserved</p>
+    <p style="margin-top: 10px; font-size: 0.8em;">Crafting Excellence in Every Stitch</p>
+  </div>
+
+  <script>
+    const backBtn = document.querySelector(".back-btn");
+    window.addEventListener("scroll", () => {
+      if (window.pageYOffset > 100) backBtn.classList.add("active");
+      else backBtn.classList.remove("active");
+    });
+    backBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Image zoom functionality
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("zoomedImage");
+    const closeBtn = document.getElementsByClassName("close")[0];
+    
+    // Get all images that should be zoomable
+    const zoomableImages = document.querySelectorAll(".service-img, .gallery-images img, .hdr-img");
+    
+    zoomableImages.forEach(img => {
+      img.addEventListener("click", function() {
+        modal.style.display = "block";
+        modalImg.src = this.src;
+        modalImg.alt = this.alt;
+      });
+    });
+    
+    closeBtn.addEventListener("click", function() {
+      modal.style.display = "none";
+    });
+    
+    window.addEventListener("click", function(event) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
